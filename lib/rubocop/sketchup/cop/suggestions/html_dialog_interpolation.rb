@@ -29,7 +29,7 @@ module RuboCop
 
         # Matches `execute_script` called with an interpolated string literal.
         def_node_matcher :execute_script_with_string, <<-PATTERN
-          (send $_ :execute_script $str)
+          (send $_ :execute_script $dstr)
         PATTERN
 
         def on_send(node)
@@ -45,7 +45,7 @@ module RuboCop
         def skip_receiver?(receiver)
           return false if allowed_receivers.empty?
 
-          !allowed_receivers.include?(receiver_name(receiver))
+          allowed_receivers.include?(receiver_name(receiver))
         end
 
         def receiver_name(receiver)
